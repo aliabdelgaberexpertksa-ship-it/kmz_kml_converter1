@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KMZ/KML Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="license-container" style="position:fixed;top:0;left:0;width:100%;height:100%;background:white;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <img src="logo.png.png" alt="Expert Logo" style="max-width:200px;margin-bottom:20px;">
+  <h2 style="font-family:Arial;">برنامج مرخص لشركة Expert للمساحة</h2>
+  <p>فضلاً أدخل مفتاح التفعيل للمتابعة:</p>
+  <input type="text" id="license-key" placeholder="EXPERT-2025-SECURE" style="padding:10px;font-size:16px;width:300px;max-width:90%;">
+  <button onclick="checkLicense()" style="margin-top:15px;padding:10px 20px;">تأكيد</button>
+  <p id="error-message" style="color:red;margin-top:10px;display:none;">مفتاح غير صحيح</p>
+</div>
+
+<script>
+function checkLicense() {
+  const input = document.getElementById('license-key').value.trim();
+  const validKey = "EXPERT-2025-SECURE";
+  if (input === validKey) {
+    document.getElementById('license-container').style.display = 'none';
+  } else {
+    document.getElementById('error-message').style.display = 'block';
+  }
+}
+</script>
+
+  <h1>KMZ / KML / CSV Converter</h1>
+
+  <h2>1. تحويل KMZ/KML إلى KML</h2>
+  <input type="file" id="fileInput">
+  <button onclick="convert()">Convert to KML</button>
+  <p id="status"></p>
+
+  <h2>2. تحويل KML إلى CSV</h2>
+  <input type="file" id="kmlToCsvInput">
+  <button onclick="convertKmlToCsv()">Convert KML to CSV</button>
+  <p id="status2"></p>
+
+  <h2>3. تحويل CSV إلى KML</h2>
+  <input type="file" id="csvToKmlInput">
+  <button onclick="convertCsvToKml()">Convert CSV to KML</button>
+  <p id="status3"></p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
